@@ -1,0 +1,23 @@
+$kind: http-request
+name: 2. Create Supplier - บริษัท ไอทีซัพพลาย จำกัด
+url: "{{base_url}}/suppliers"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "บริษัท ไอทีซัพพลาย จำกัด",
+      "contactName": "คุณวิชัย",
+      "phone": "02-123-4567",
+      "email": "sales@itsupply.com"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.id) { pm.collectionVariables.set('supplier_id', res.id); }
+    language: text/javascript
+order: 3000

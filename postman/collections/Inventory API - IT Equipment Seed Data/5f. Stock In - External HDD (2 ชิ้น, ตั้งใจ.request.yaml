@@ -1,0 +1,16 @@
+$kind: http-request
+name: 5f. Stock In - External HDD (2 ชิ้น, ตั้งใจให้น้อยกว่า minStock=8 เพื่อทดสอบ Low Stock)
+url: "{{base_url}}/stock-transactions/in"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "productId": {{product_hdd_id}},
+      "quantity": 2,
+      "note": "รับสินค้าล็อตแรก"
+    }
+order: 20000

@@ -1,0 +1,12 @@
+$kind: collection
+description: ชุด request สำหรับสร้างข้อมูลตัวอย่างหมวดอุปกรณ์ IT (Category, Supplier, Units, Products, Stock In) รันตามลำดับบนลงล่างได้เลย (กด Run Collection หรือกด Send ทีละอัน)
+variables:
+  base_url: http://localhost:3000
+  email: admin2@test.com
+  password: password123
+  token: ""
+  category_id: ""
+  supplier_id: ""
+  unit_piece_id: ""
+  unit_machine_id: ""
+  unit_set_id: ""

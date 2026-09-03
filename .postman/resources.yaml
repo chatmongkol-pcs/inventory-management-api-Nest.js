@@ -1,0 +1,11 @@
+# Use this workspace to collaborate
+workspace:
+  id: 43ffcdb0-ac34-458a-8e2e-6bda3be7c022
+
+localResources:
+  collections:
+    - ../Inventory-IT-Equipment-Seed.postman_collection.json
+
+cloudResources:
+  collections:
+    ../postman/collections/Inventory API - IT Equipment Seed Data: f658bd9e-7ea4-49c4-897a-11eca909654f

@@ -1,0 +1,512 @@
+{
+  "info": {
+    "name": "Inventory API - IT Equipment Seed Data",
+    "description": "ชุด request สำหรับสร้างข้อมูลตัวอย่างหมวดอุปกรณ์ IT (Category, Supplier, Units, Products, Stock In) รันตามลำดับบนลงล่างได้เลย (กด Run Collection หรือกด Send ทีละอัน)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:3000" },
+    { "key": "email", "value": "admin2@test.com" },
+    { "key": "password", "value": "password123" },
+    { "key": "token", "value": "" },
+    { "key": "category_id", "value": "" },
+    { "key": "supplier_id", "value": "" },
+    { "key": "unit_piece_id", "value": "" },
+    { "key": "unit_machine_id", "value": "" },
+    { "key": "unit_set_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "0. Login (auto-capture token)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\",\n  \"password\": \"{{password}}\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/auth/login", "host": ["{{base_url}}"], "path": ["auth", "login"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.accessToken) { pm.collectionVariables.set('token', res.accessToken); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. Create Category - อุปกรณ์ IT",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"อุปกรณ์ IT\"\n}" },
+        "url": { "raw": "{{base_url}}/categories", "host": ["{{base_url}}"], "path": ["categories"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('category_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Create Supplier - บริษัท ไอทีซัพพลาย จำกัด",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"บริษัท ไอทีซัพพลาย จำกัด\",\n  \"contactName\": \"คุณวิชัย\",\n  \"phone\": \"02-123-4567\",\n  \"email\": \"sales@itsupply.com\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/suppliers", "host": ["{{base_url}}"], "path": ["suppliers"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('supplier_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3a. Create Unit - ชิ้น",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"ชิ้น\"\n}" },
+        "url": { "raw": "{{base_url}}/units", "host": ["{{base_url}}"], "path": ["units"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('unit_piece_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3b. Create Unit - เครื่อง",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"เครื่อง\"\n}" },
+        "url": { "raw": "{{base_url}}/units", "host": ["{{base_url}}"], "path": ["units"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('unit_machine_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3c. Create Unit - ชุด",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": { "mode": "raw", "raw": "{\n  \"name\": \"ชุด\"\n}" },
+        "url": { "raw": "{{base_url}}/units", "host": ["{{base_url}}"], "path": ["units"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('unit_set_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4a. Create Product - เมาส์ไร้สาย Logitech M185",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"เมาส์ไร้สาย Logitech M185\",\n  \"sku\": \"IT-MOUSE-001\",\n  \"price\": 350,\n  \"quantity\": 0,\n  \"minStock\": 15,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_piece_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_mouse_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4b. Create Product - คีย์บอร์ด Mechanical RGB",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"คีย์บอร์ด Mechanical RGB\",\n  \"sku\": \"IT-KB-001\",\n  \"price\": 1290,\n  \"quantity\": 0,\n  \"minStock\": 10,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_piece_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_keyboard_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4c. Create Product - จอมอนิเตอร์ 24 นิ้ว Full HD",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"จอมอนิเตอร์ 24 นิ้ว Full HD\",\n  \"sku\": \"IT-MON-001\",\n  \"price\": 3990,\n  \"quantity\": 0,\n  \"minStock\": 5,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_machine_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_monitor_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4d. Create Product - โน้ตบุ๊ก Business Series i5",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"โน้ตบุ๊ก Business Series i5\",\n  \"sku\": \"IT-NB-001\",\n  \"price\": 21900,\n  \"quantity\": 0,\n  \"minStock\": 3,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_machine_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_notebook_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4e. Create Product - สาย HDMI 2.0 ยาว 3 เมตร",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"สาย HDMI 2.0 ยาว 3 เมตร\",\n  \"sku\": \"IT-HDMI-001\",\n  \"price\": 189,\n  \"quantity\": 0,\n  \"minStock\": 20,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_piece_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_hdmi_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4f. Create Product - External Hard Drive 1TB USB 3.0",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"External Hard Drive 1TB USB 3.0\",\n  \"sku\": \"IT-HDD-001\",\n  \"price\": 1590,\n  \"quantity\": 0,\n  \"minStock\": 8,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_piece_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_hdd_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4g. Create Product - Webcam Full HD 1080p",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Webcam Full HD 1080p\",\n  \"sku\": \"IT-CAM-001\",\n  \"price\": 890,\n  \"quantity\": 0,\n  \"minStock\": 10,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_piece_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_webcam_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "4h. Create Product - UPS สำรองไฟ 650VA",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"UPS สำรองไฟ 650VA\",\n  \"sku\": \"IT-UPS-001\",\n  \"price\": 1450,\n  \"quantity\": 0,\n  \"minStock\": 5,\n  \"categoryId\": {{category_id}},\n  \"supplierId\": {{supplier_id}},\n  \"unitId\": {{unit_machine_id}}\n}"
+        },
+        "url": { "raw": "{{base_url}}/products", "host": ["{{base_url}}"], "path": ["products"] }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "const res = pm.response.json();",
+              "if (res.id) { pm.collectionVariables.set('product_ups_id', res.id); }"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5a. Stock In - เมาส์ (30 ชิ้น)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_mouse_id}},\n  \"quantity\": 30,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5b. Stock In - คีย์บอร์ด (20 ชิ้น)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_keyboard_id}},\n  \"quantity\": 20,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5c. Stock In - จอมอนิเตอร์ (3 เครื่อง, ตั้งใจให้น้อยกว่า minStock=5 เพื่อทดสอบ Low Stock)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_monitor_id}},\n  \"quantity\": 3,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5d. Stock In - โน้ตบุ๊ก (5 เครื่อง)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_notebook_id}},\n  \"quantity\": 5,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5e. Stock In - สาย HDMI (50 ชิ้น)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_hdmi_id}},\n  \"quantity\": 50,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5f. Stock In - External HDD (2 ชิ้น, ตั้งใจให้น้อยกว่า minStock=8 เพื่อทดสอบ Low Stock)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_hdd_id}},\n  \"quantity\": 2,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5g. Stock In - Webcam (15 ชิ้น)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_webcam_id}},\n  \"quantity\": 15,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5h. Stock In - UPS (10 เครื่อง)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_ups_id}},\n  \"quantity\": 10,\n  \"note\": \"รับสินค้าล็อตแรก\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/in", "host": ["{{base_url}}"], "path": ["stock-transactions", "in"] }
+      }
+    },
+    {
+      "name": "5i. Stock Out - เมาส์ (5 ชิ้น, ทดสอบ Dashboard stockOut)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"productId\": {{product_mouse_id}},\n  \"quantity\": 5,\n  \"note\": \"ขายหน้าร้าน\"\n}"
+        },
+        "url": { "raw": "{{base_url}}/stock-transactions/out", "host": ["{{base_url}}"], "path": ["stock-transactions", "out"] }
+      }
+    },
+    {
+      "name": "6. GET Dashboard Summary (เช็คผลลัพธ์)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "{{base_url}}/dashboard/summary", "host": ["{{base_url}}"], "path": ["dashboard", "summary"] }
+      }
+    }
+  ]
+}

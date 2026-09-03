@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "โน้ตบุ๊ก Business Series i5",
+      "sku": "IT-NB-001",
+      "price": 21900,
+      "quantity": 0,
+      "minStock": 3,
+      "categoryId": {{category_id}},
+      "supplierId": {{supplier_id}},
+      "unitId": {{unit_machine_id}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.id) { pm.collectionVariables.set('product_notebook_id', res.id); }
+    language: text/javascript
+order: 10000

@@ -1,0 +1,27 @@
+$kind: http-request
+name: 4c. Create Product - จอมอนิเตอร์ 24 นิ้ว Full HD
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "จอมอนิเตอร์ 24 นิ้ว Full HD",
+      "sku": "IT-MON-001",
+      "price": 3990,
+      "quantity": 0,
+      "minStock": 5,
+      "categoryId": {{category_id}},
+      "supplierId": {{supplier_id}},
+      "unitId": {{unit_machine_id}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.id) { pm.collectionVariables.set('product_monitor_id', res.id); }
+    language: text/javascript
+order: 9000

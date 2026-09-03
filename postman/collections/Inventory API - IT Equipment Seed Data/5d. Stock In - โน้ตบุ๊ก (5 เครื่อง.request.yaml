@@ -1,0 +1,16 @@
+$kind: http-request
+name: 5d. Stock In - โน้ตบุ๊ก (5 เครื่อง)
+url: "{{base_url}}/stock-transactions/in"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "productId": {{product_notebook_id}},
+      "quantity": 5,
+      "note": "รับสินค้าล็อตแรก"
+    }
+order: 18000

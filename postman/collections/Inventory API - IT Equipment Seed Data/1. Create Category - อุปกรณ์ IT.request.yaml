@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/categories"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "อุปกรณ์ IT"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.id) { pm.collectionVariables.set('category_id', res.id); }
+    language: text/javascript
+order: 2000

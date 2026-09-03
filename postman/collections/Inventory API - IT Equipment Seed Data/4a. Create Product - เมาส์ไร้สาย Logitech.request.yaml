@@ -1,0 +1,27 @@
+$kind: http-request
+name: 4a. Create Product - เมาส์ไร้สาย Logitech M185
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "เมาส์ไร้สาย Logitech M185",
+      "sku": "IT-MOUSE-001",
+      "price": 350,
+      "quantity": 0,
+      "minStock": 15,
+      "categoryId": {{category_id}},
+      "supplierId": {{supplier_id}},
+      "unitId": {{unit_piece_id}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.id) { pm.collectionVariables.set('product_mouse_id', res.id); }
+    language: text/javascript
+order: 7000

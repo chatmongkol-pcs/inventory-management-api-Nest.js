@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{base_url}}/stock-transactions/in"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "productId": {{product_ups_id}},
+      "quantity": 10,
+      "note": "รับสินค้าล็อตแรก"
+    }
+order: 22000

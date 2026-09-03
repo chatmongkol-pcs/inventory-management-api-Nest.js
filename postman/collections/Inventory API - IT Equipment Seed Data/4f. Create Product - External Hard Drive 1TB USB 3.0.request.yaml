@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{base_url}}/products"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "External Hard Drive 1TB USB 3.0",
+      "sku": "IT-HDD-001",
+      "price": 1590,
+      "quantity": 0,
+      "minStock": 8,
+      "categoryId": {{category_id}},
+      "supplierId": {{supplier_id}},
+      "unitId": {{unit_piece_id}}
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.id) { pm.collectionVariables.set('product_hdd_id', res.id); }
+    language: text/javascript
+order: 12000

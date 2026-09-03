@@ -1,0 +1,16 @@
+$kind: http-request
+name: 5c. Stock In - จอมอนิเตอร์ (3 เครื่อง, ตั้งใจให้น้อยกว่า minStock=5 เพื่อทดสอบ Low Stock)
+url: "{{base_url}}/stock-transactions/in"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "productId": {{product_monitor_id}},
+      "quantity": 3,
+      "note": "รับสินค้าล็อตแรก"
+    }
+order: 17000

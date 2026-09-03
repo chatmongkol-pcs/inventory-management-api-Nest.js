@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{base_url}}/units"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "name": "ชุด"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      const res = pm.response.json();
+      if (res.id) { pm.collectionVariables.set('unit_set_id', res.id); }
+    language: text/javascript
+order: 6000

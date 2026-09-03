@@ -1,0 +1,16 @@
+$kind: http-request
+name: 5i. Stock Out - เมาส์ (5 ชิ้น, ทดสอบ Dashboard stockOut)
+url: "{{base_url}}/stock-transactions/out"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{token}}
+body:
+  type: text
+  content: |-
+    {
+      "productId": {{product_mouse_id}},
+      "quantity": 5,
+      "note": "ขายหน้าร้าน"
+    }
+order: 23000
